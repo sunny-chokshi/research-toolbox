@@ -1,0 +1,77 @@
+name: Use report (worked or did not work)
+description: Tell us what you tried with one tool. Negative reports are as useful as positive ones.
+title: "[use report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional or public example data only. Do not paste conversations, job listings, receipts, file paths or screenshots that identify you or anyone else. Reports are voluntary. We do not claim accuracy, validation or adoption from them.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool?
+      options:
+        - Commitment review
+        - Conversation handoff
+        - Conversation card
+        - Score coverage
+        - Citation preflight
+        - File fingerprints
+        - Split overlap
+        - Paired model comparison
+        - Job listing history
+        - Grocery Time Machine
+        - Checklist Evidence Viewer
+        - Python command line (hash, overlap, coverage)
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: What did you do?
+      options:
+        - Only opened it or read about it
+        - Ran the built-in example
+        - Ran my own fictional or public data
+        - Used it on a real task (data not shared here)
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What task were you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the input shape, the result you expected and the result you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: broke
+    attributes:
+      label: What broke or confused you? Write "nothing" if nothing did.
+  - type: input
+    id: env
+    attributes:
+      label: Browser and version, or Python version
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Would you use it again for this task?
+      options:
+        - "Yes"
+        - Maybe
+        - "No"
+        - Not sure yet
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent and privacy
+      options:
+        - label: I did not include private data, or anyone else's data.
+          required: true
+        - label: The maintainer may quote this report, with my GitHub name, in project notes. (Optional.)
+        - label: I am willing to be contacted here, on this issue, about the report. (Optional.)

@@ -6,6 +6,10 @@ Open index.html in a current desktop browser. Pick a tool and choose **Try examp
 
 The project combines ten small utilities. Earlier experiments with automatic promise classification, preference extraction and evaluation auditing were stopped. This suite deliberately keeps only manual review, explicit selection and transparent calculations from those ideas. It makes no claim of accuracy, validation, originality, adoption or affiliation with another project.
 
+## Offline Python tools
+
+[Run the three Python examples](examples/paired-and-cff/) to check a CITATION.cff licence against a single-SPDX policy, compare paired binary outcomes by slice, or verify Holm-adjusted p-values. The examples include synthetic inputs, expected outputs and tests.
+
 ## Inputs and boundaries
 
 | Tool | Try it with | What to check |

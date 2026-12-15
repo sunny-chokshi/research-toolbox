@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "resamples": 10000,
+  "overall": {
+    "n": 20,
+    "both_correct": 8,
+    "both_wrong": 9,
+    "a_only": 0,
+    "b_only": 3,
+    "no_discordance": false,
+    "accuracy_a": 0.4,
+    "accuracy_b": 0.55,
+    "delta_b_minus_a": 0.15,
+    "percentile_95": [
+      0.0,
+      0.3
+    ],
+    "constant_difference": false,
+    "exact_mcnemar_p": "1/4",
+    "p_decimal": 0.25
+  },
+  "slices": {
+    "literal": {
+      "n": 10,
+      "both_correct": 8,
+      "both_wrong": 0,
+      "a_only": 0,
+      "b_only": 2,
+      "no_discordance": false,
+      "accuracy_a": 0.8,
+      "accuracy_b": 1.0,
+      "delta_b_minus_a": 0.2,
+      "percentile_95": [
+        0.0,
+        0.5
+      ],
+      "constant_difference": false,
+      "exact_mcnemar_p": "1/2",
+      "p_decimal": 0.5
+    },
+    "other": {
+      "n": 10,
+      "both_correct": 0,
+      "both_wrong": 9,
+      "a_only": 0,
+      "b_only": 1,
+      "no_discordance": false,
+      "accuracy_a": 0.0,
+      "accuracy_b": 0.1,
+      "delta_b_minus_a": 0.1,
+      "percentile_95": [
+        0.0,
+        0.3
+      ],
+      "constant_difference": false,
+      "exact_mcnemar_p": "1",
+      "p_decimal": 1.0
+    }
+  }
+}

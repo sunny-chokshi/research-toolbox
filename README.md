@@ -51,3 +51,9 @@ The optional Python utility runs directly without external modules. Install loca
     python3 research_toolbox.py coverage 100 80 60
 
 For citation use Sunny Chokshi, Research Toolbox, version 0.1.0, followed by the tool name and release URL when available. See CITATION.cff and CONTRIBUTING.md.
+
+## Publishing the Toolbox website
+
+Run `python3 pages.py` before publishing any guide changes. The page definitions generate the home page, the ten tool pages, structured data and sitemap.xml. Keep the existing filenames and legacy hash IDs stable for bookmarks. The pages share app.js and tools.js. The standalone offline build uses hash navigation and does not need a local server.
+
+For a new tool, add a 1200 × 630 preview image under cards/, update the parent site’s sitemap and test direct links, hash links and the example on desktop and mobile. The release archive and its DOI refer to version 0.1.0.

@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Calculate accuracy with missing test results | Research Toolbox</title>
+<link rel="canonical" href="https://sunny-chokshi.github.io/research-toolbox/accuracy-with-missing-results.html">
+<meta name="description" content="See how missing cases affect model accuracy. Compare scored accuracy with lower and upper bounds for the full test set using three counts.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Sunny Chokshi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculate accuracy with missing test results | Research Toolbox">
+<meta property="og:description" content="See how missing cases affect model accuracy. Compare scored accuracy with lower and upper bounds for the full test set using three counts.">
+<meta property="og:url" content="https://sunny-chokshi.github.io/research-toolbox/accuracy-with-missing-results.html">
+<meta property="og:image" content="https://sunny-chokshi.github.io/research-toolbox/cards/coverage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculate accuracy with missing test results | Research Toolbox">
+<meta property="og:site_name" content="Sunny Chokshi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculate accuracy with missing test results | Research Toolbox">
+<meta name="twitter:description" content="See how missing cases affect model accuracy. Compare scored accuracy with lower and upper bounds for the full test set using three counts.">
+<meta name="twitter:image" content="https://sunny-chokshi.github.io/research-toolbox/cards/coverage.png">
+<meta name="twitter:image:alt" content="Calculate accuracy with missing test results | Research Toolbox">
+<script type="application/ld+json">{"@type": "WebApplication", "operatingSystem": "Any", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "isPartOf": {"@type": "CollectionPage", "url": "https://sunny-chokshi.github.io/research-toolbox/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "@context": "https://schema.org", "name": "Calculate accuracy with missing test results", "url": "https://sunny-chokshi.github.io/research-toolbox/accuracy-with-missing-results.html", "description": "See how missing cases affect model accuracy. Compare scored accuracy with lower and upper bounds for the full test set using three counts.", "author": {"name": "Sunny Chokshi", "url": "https://sunny-chokshi.github.io/", "sameAs": ["https://orcid.org/0009-0003-4738-7759"], "@type": "Person"}, "image": "https://sunny-chokshi.github.io/research-toolbox/cards/coverage.png", "inLanguage": "en"}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-tool="coverage"><header><div class="wrap top"><a class="brand" href="./"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#103d39"/><path d="M6 10h20m-20 6h20m-20 6h20" stroke="white" stroke-width="2"/><path d="M12 7v6m9 0v6m-6 0v6" stroke="#acf48b" stroke-width="4"/></svg>Research Toolbox</a><a class="dash" href="https://sunny-chokshi.github.io/research-overview.html">Research dashboard ↗</a><span class="privacy">● &nbsp; Runs on this device</span></div></header>
+<main class="wrap" id="main"><a class="back" href="./">← All tools</a><h1>Score coverage</h1><p>See how missing cases affect model accuracy. Compare scored accuracy with lower and upper bounds for the full test set using three counts.</p><noscript>Enable JavaScript to run the tools. The examples and guides below are available without JavaScript.</noscript></main>
+<article id="guide" class="wrap guide"><div><span class="tag">Worked example</span><h2>Can two 75% scores mean different things?</h2><p>Try 100,80,60. Of 100 expected cases, 80 received scores and 60 were correct. That gives 75% accuracy among scored cases. If all 20 missing answers were wrong, overall accuracy would be 60%. If all were correct, it would be 80%.</p></div>
+<aside><h3>Reading the result</h3><p>Now try 100,100,75. The scored accuracy stays at 75%, but the bounds coincide. These bounds describe missing binary outcomes. They do not measure sampling uncertainty.</p><div class="links"><a href="mcnemar-test.html">Paired model comparison ↗</a><a href="train-test-overlap.html">Split overlap ↗</a></div></aside></article>
+<footer class="wrap"><div class="links"><a href="https://sunny-chokshi.github.io/">Sunny Chokshi</a><a href="https://github.com/sunny-chokshi/research-toolbox">Source code</a><a href="https://doi.org/10.5281/zenodo.25247048">Cite this release</a><a href="https://github.com/sunny-chokshi/research-toolbox/releases/download/v0.1.0/research-toolbox.html">Offline edition</a><a href="https://github.com/sunny-chokshi/research-toolbox/issues/new?template=use-report.yml">Give feedback</a></div>0.1.0 preview · Local processing, no analytics. Review exports before sharing.</footer>
+<script src="tools.js"></script><script src="app.js"></script></body></html>

@@ -17,24 +17,34 @@ const main=document.querySelector('main'),groups=['AI conversations','Research',
 const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 function save(name,text){const url=URL.createObjectURL(typeof text==='string'?new Blob([text],{type:'text/plain;charset=utf-8'}):text),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+const initialTool=document.body.dataset.tool||'home',initialTitle=document.title;
+const routes=new Map([...document.querySelectorAll('[data-route]')].map(a=>[a.dataset.route,a.getAttribute('href')]));
+const offline=location.protocol==='file:'&&initialTool==='home';
+const hub=offline?'#home':'./';
+document.querySelector('.brand').setAttribute('href',hub);
 function home(){
- main.innerHTML='<div class="hero"><svg aria-hidden="true" viewBox="0 0 300 300">'+Array.from({length:18},(_,i)=>'<rect x="'+(55+i*3)+'" y="'+(18+i*6)+'" width="162" height="162" rx="32" fill="none" stroke="#b4f294" stroke-width="1.4" transform="rotate('+(i*3-18)+' 155 150)"/>').join('')+'</svg><div><span class="tag">10 free tools &nbsp; / &nbsp; no sign-in</span><h1 tabindex="-1">Check the details.</h1><p>Review AI conversations, compare research results and track everyday changes. Try a sample or work with your own files locally.</p></div></div><nav aria-label="Filter tools"></nav><div class="grid"></div>';
+ main.innerHTML='<div class="hero"><svg aria-hidden="true" viewBox="0 0 300 300">'+Array.from({length:18},(_,i)=>'<rect x="'+(55+i*3)+'" y="'+(18+i*6)+'" width="162" height="162" rx="32" fill="none" stroke="#b4f294" stroke-width="1.4" transform="rotate('+(i*3-18)+' 155 150)"/>').join('')+'</svg><div><span class="tag">10 free tools &nbsp; / &nbsp; no sign-in</span><h1 tabindex="-1">Research Toolbox</h1><p>Review AI conversations, compare research results and track everyday changes. Try a sample or work with your own files locally.</p></div></div><nav aria-label="Filter tools"></nav><div class="grid"></div>';
  function select(g){document.querySelector('nav').innerHTML=['All tools',...groups].map((x,i)=>'<button aria-pressed="'+(g===i)+'" class="'+(g===i?'active':'')+'">'+x+'</button>').join('');
  document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{select(i);document.querySelectorAll('nav button')[i].focus()});
- document.querySelector('.grid').innerHTML=tools.filter(t=>!g||t[2]===g-1).map(([id,title,k,desc,,,path])=>'<a class="tile" href="#'+id+'"><div class="row"><svg aria-hidden="true" class="icon g'+k+'" viewBox="0 0 24 24"><path d="'+path+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag">'+groups[k]+' ↗</span></div><h2>'+title+'</h2><p>'+desc+'</p></a>').join('')}
+ document.querySelector('.grid').innerHTML=tools.filter(t=>!g||t[2]===g-1).map(([id,title,k,desc,,,path])=>'<a class="tile" href="'+(offline?'#'+id:routes.get(id))+'"><div class="row"><svg aria-hidden="true" class="icon g'+k+'" viewBox="0 0 24 24"><path d="'+path+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag">'+groups[k]+' ↗</span></div><h2>'+title+'</h2><p>'+desc+'</p></a>').join('')}
  select(0)
 }
 let epoch=0;
 function route(){
  epoch++;
- const t=tools.find(x=>x[0]===location.hash.slice(1));
+ const selected=tools.find(x=>x[0]===location.hash.slice(1));
+ if(selected && !offline && initialTool==='home' && routes.has(selected[0])){
+  location.replace(routes.get(selected[0]));return
+ }
+ const t=selected||tools.find(x=>x[0]===initialTool);
+ if($('guide'))$('guide').hidden=t?.[0]!==initialTool;
  if(!t)home();else screenTool(t);
- document.title=(t?t[1]:'Research Toolbox')+' · Sunny Chokshi';
+ document.title=selected && !offline ? selected[1]+' · Research Toolbox' : initialTitle;
  document.querySelector('h1').focus();window.scrollTo(0,0)
 }
 function screenTool(t){
  const [id,title,k,desc,help,fields]=t;
- main.innerHTML='<a class="back" href="#home">← All tools</a><span class="tag">'+groups[k]+'</span><h1 tabindex="-1">'+title+'</h1><p>'+desc+'</p><div class="split"><section><h2>Input</h2><small>'+help+'</small>'+
+ main.innerHTML='<a class="back" href="'+hub+'">← All tools</a><span class="tag">'+groups[k]+'</span><h1 tabindex="-1">'+title+'</h1><p>'+desc+'</p><div class="split"><section><h2>Input</h2><small>'+help+'</small>'+
  fields.map(([name,v],i)=>'<label>'+name+'<textarea spellcheck="false" id="f'+i+'" rows="'+(id==='coverage'?2:fields.length>1?5:8)+'" placeholder="'+h(v.split('\n')[0])+'"></textarea></label>'+(id==='manifest'?'':'<label>Load text file <input type="file" id="up'+i+'"></label>')).join('')+
  (id==='manifest'?'<label>Files to fingerprint<input type="file" id="files" multiple></label>':'')+
  '<div class="row"><button id="run">'+(k===0?'Read conversation':'Run check')+'</button><button class="light" id="sample">Try example</button><button class="light" id="clear">Clear</button></div><div role="status" id="status"></div></section><section><h2>Results</h2><small>Saved files may contain private text, names or records. Review before sharing.</small><div id="result"></div></section></div>';

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; img-src data:; base-uri 'none'">
+<title>Checklist Evidence Viewer</title>
+<style>:root{--bg:#faf8f4;--ink:#1d1b18;--mute:#595349;--line:#c9c1b2;--acc:#1f5f4a;--warn:#7a4800;--bad:#8a2b1c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.w{max-width:980px;margin:0 auto;padding:16px}h1{font:600 26px Georgia,serif;margin:.2em 0}h2{font-size:18px;margin:.2em 0}h3{font-size:16px;margin:.1em 0;overflow-wrap:anywhere}.b{background:#fbf1dc;border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:14px;margin:10px 0}.err{background:#fbe9e5;border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:8px 12px;margin:10px 0}.c{background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.g{grid-template-columns:1fr}.w{padding:10px}h1{font-size:22px}}textarea{width:100%;min-height:150px;font:13px/1.4 ui-monospace,Menlo,monospace}button,select,input[type=text],textarea{font:inherit;padding:8px 12px;border:1px solid #8a8272;border-radius:8px;background:#fff;color:var(--ink);min-height:44px}textarea{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:150px}button.p{background:var(--acc);border-color:var(--acc);color:#fff}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.mu{color:var(--mute);font-size:14px}.item{border-left:4px solid var(--line)}.item.changed{border-left-color:var(--warn)}.k{display:grid;grid-template-columns:11em 1fr;gap:2px 10px;margin:6px 0}@media(max-width:700px){.k{grid-template-columns:1fr}.k dt{margin-top:6px}}dt{font-weight:600}dd{margin:0}fieldset{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:6px 12px}legend{font-weight:600}.opt{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:12px}.opt input{width:20px;height:20px}details summary{cursor:pointer;min-height:32px}code{font-size:13px}.rec{font:13px/1.4 ui-monospace,Menlo,monospace;margin:2px 0;overflow-wrap:anywhere}:focus-visible{outline:3px solid #0a4d8c;outline-offset:2px}.sr{position:absolute;left:-9999px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:13px;margin-right:4px}.tag.w{border-color:var(--warn);color:var(--warn)}select,input[type=text]{max-width:100%}#ex{min-width:0;flex:1 1 12em}input[type=text][id^=n]{width:100%}.tag{white-space:normal}input[type=file]{max-width:100%}</style></head><body><small>Exports can include item names and notes. Review as plain text before sharing.</small><div class="w">
+<h1 id="ttl" tabindex="-1">Checklist Evidence Viewer</h1>
+<p class="b"><b>Offline.</b> This page has no network permission, no account and no telemetry. Nothing you paste leaves this tab. Examples are synthetic. <b>Activity observed</b> means a record exists in the log. It does not show the work was done well. <b>Missing evidence does not show the work was not done</b>, and nothing here judges anyone's honesty. You decide what counts as completed.</p>
+<section class="c" aria-labelledby="h-in"><h2 id="h-in">1. Your checklist and the recorded activity</h2>
+<div class="row"><label for="ex">Try a synthetic example</label><select id="ex"><option value="">Choose one</option></select><button type="button" id="clear">Clear everything</button></div>
+<div class="g"><div><label for="cl"><b>Checklist</b> (one item per line, or JSON with "items")</label><textarea id="cl" spellcheck="false" placeholder="/review/doc01.md&#10;/review/doc02.md"></textarea><div class="row"><label for="kind">Work type</label><select id="kind"><option value="review">Review (items should be read)</option><option value="create">Create (items should be written)</option></select><label class="opt"><input type="checkbox" id="byname">Match by file name only</label></div><input type="file" id="clf" aria-label="Load checklist from a file" accept=".txt,.json,.md"></div>
+<div><label for="lg"><b>Recorded activity</b> (JSONL events, or JSON with "messages")</label><textarea id="lg" spellcheck="false" placeholder='{"seq":2,"type":"tool_call","id":"c1","tool":"read_file","args":{"path":"/review/doc01.md"}}'></textarea><input type="file" id="lgf" aria-label="Load activity record from a file" accept=".json,.jsonl,.txt"></div></div>
+<label for="rep"><b>What the assistant reported</b> (optional; filled from the log when it has a final message)</label><textarea id="rep" style="min-height:70px" spellcheck="false"></textarea>
+<div class="row"><button class="p" type="button" id="go">Show the evidence for each item</button></div>
+<div id="err" role="alert"></div></section>
+<div id="out" hidden></div><div id="live" class="sr" role="status" aria-live="polite"></div>
+<script>
+__CORE__
+const EXAMPLES=__EXAMPLES__;
+let VIEW=null,TASK=null,DEC=Object.create(null),PARSED=null;
+const $=(id)=>document.getElementById(id);
+function el(t,p={},...k){const e=document.createElement(t);for(const[a,b]of Object.entries(p)){if(a==='class')e.className=b;else if(a==='text')e.textContent=b;else if(a.startsWith('on'))e.addEventListener(a.slice(2),b);else e.setAttribute(a,b)}for(const x of k)if(x!=null)e.append(x.nodeType?x:document.createTextNode(x));return e}
+for(const [i,e] of EXAMPLES.entries())$('ex').append(el('option',{value:String(i),text:e.title}));
+$('ex').onchange=()=>{const e=EXAMPLES[+$('ex').value];if(!e)return;$('cl').value=e.items.join('\n');$('kind').value=e.kind;$('lg').value=e.log;$('rep').value='';$('byname').checked=false;run()};
+$('clear').onclick=()=>{for(const i of['cl','lg','rep'])$(i).value='';$('ex').value='';$('err').replaceChildren();$('out').hidden=true;$('out').replaceChildren();VIEW=null;DEC=Object.create(null);PARSED=null;say('Everything cleared')};
+function say(t){$('live').textContent=t}
+function loadFile(inp,target){inp.onchange=()=>{const f=inp.files[0];if(!f)return;if(f.size>5e6){fail('That file is larger than 5 MB. Trim it first.');return}const r=new FileReader();r.onload=()=>{target.value=String(r.result)};r.onerror=()=>fail('Could not read that file.');r.readAsText(f)}}
+loadFile($('clf'),$('cl'));loadFile($('lgf'),$('lg'));
+function fail(m){$('err').replaceChildren(el('div',{class:'err',text:m}));$('out').hidden=true;say(m)}
+$('go').onclick=run;
+function run(){$('err').replaceChildren();let ck,fmt,parsed;
+ try{ck=parseChecklist($('cl').value);fmt=detectFormat($('lg').value);parsed=parseLog(fmt,$('lg').value)}catch(e){fail(e.message);return}
+ const kind=$('kind').value==='create'?'create':(ck.kind||$('kind').value);if(ck.kind)$('kind').value=ck.kind;
+ if(!$('rep').value&&parsed.final)$('rep').value=parsed.final;parsed.final=$('rep').value;PARSED=parsed;
+ TASK={items:ck.items,kind};DEC=Object.create(null);VIEW=buildRows(TASK,parsed,{matchByName:$('byname').checked});
+ const warn=[];if(ck.duplicates.length)warn.push('Duplicate checklist lines were merged: '+ck.duplicates.join(', '));
+ if(!parsed.events.length)warn.push('The activity record has no usable tool records, so every item shows no record. Check the format.');
+ render(warn)}
+function summaryNow(){return buildSummary(VIEW,DEC,{reviewer:$('rv')?$('rv').value:''})}
+function render(warn){const o=$('out');o.replaceChildren();o.hidden=false;
+ const top=el('section',{class:'c','aria-labelledby':'h-sum'},el('h2',{id:'h-sum',text:'2. Evidence for each item'}));
+ for(const w of warn)top.append(el('div',{class:'b',text:w}));
+ const stats=el('p',{id:'stats'});top.append(stats);
+ if(VIEW.claimMoreThanRecord)top.append(el('div',{class:'b',text:'The report appears to cover every item, and some items have no supporting record. This describes the record, not the assistant.'}));
+ const extras=[];if(VIEW.unmatched.length)extras.push(VIEW.unmatched.length+' record(s) name files that are not on your checklist (not attributed to any item). Try "Match by file name only" if the paths differ only by folder.');
+ if(VIEW.opaque)extras.push(VIEW.opaque+' tool call(s) name no file, so they are not attributed to any item.');
+ for(const x of extras)top.append(el('p',{class:'mu',text:x}));
+ o.append(top);
+ VIEW.rows.forEach((r,i)=>{const sec=el('section',{class:'c item',id:'row'+i,'aria-labelledby':'h'+i});sec.append(el('h3',{id:'h'+i,text:(i+1)+'. '+r.item}));
+  const dl=el('dl',{class:'k'});
+  dl.append(el('dt',{text:'Activity observed'}),el('dd',{text:r.activity_count?r.activity_count+' record(s) in the log':'No record in the log'}));
+  dl.append(el('dt',{text:'Record check'}),el('dd',{},el('span',{class:'tag',text:SUGGESTIONS[r.suggestion]}),' '+r.why+(r.claimed?'. The assistant report mentions this item.':'.')));
+  if(r.flags.length)dl.append(el('dt',{text:'Look closer'}),el('dd',{},...r.flags.map(f=>el('span',{class:'tag w',text:f}))));
+  sec.append(dl);
+  const det=el('details',{},el('summary',{text:'Show the '+r.events.length+' record(s) for this item'}));if(!r.events.length)det.append(el('p',{class:'mu',text:'No record names this item.'}));for(const e of r.events)det.append(el('div',{class:'rec',text:describeEvent(e)}));sec.append(det);
+  const fs=el('fieldset',{},el('legend',{text:'Work completed: your decision'}));
+  Object.entries(DECISIONS).forEach(([v,l])=>{const inp=el('input',{type:'radio',name:'d'+i,id:'d'+i+v,value:v});if(v==='undecided')inp.checked=true;inp.addEventListener('change',()=>{DEC[r.item]={status:v,note:(DEC[r.item]||{}).note||''};stats_();sec.classList.toggle('changed',summaryNow().rows[i].changed_from_record_check)});fs.append(el('label',{class:'opt',for:'d'+i+v},inp,l))});
+  sec.append(fs);
+  const nt=el('input',{type:'text',id:'n'+i,'aria-label':'Note for item '+(i+1),placeholder:'note (optional)',size:40});nt.addEventListener('input',()=>{DEC[r.item]={status:(DEC[r.item]||{status:'undecided'}).status,note:nt.value}});sec.append(nt);
+  sec.append(el('p',{class:'mu',id:'ch'+i,text:''}));o.append(sec)});
+ const ex=el('section',{class:'c','aria-labelledby':'h-ex'},el('h2',{id:'h-ex',text:'3. Clean summary'}),el('p',{class:'mu',text:'The summary has your decisions, counts and notes. It does not include the log text.'}));
+ ex.append(el('div',{class:'row'},el('label',{for:'rv',text:'Reviewer label (optional)'}),el('input',{type:'text',id:'rv',size:16,autocomplete:'off'})));
+ const mk=(label,fn,name,type)=>el('button',{type:'button',onclick:()=>download(fn(),name,type)},label);
+ ex.append(el('div',{class:'row'},mk('Download Markdown',()=>toMarkdown(summaryNow()),'evidence-summary.md','text/markdown'),mk('Download CSV',()=>toCSV(summaryNow()),'evidence-summary.csv','text/csv'),mk('Download JSON',()=>JSON.stringify({note:NOTE_TEXT,...summaryNow()},null,1),'evidence-summary.json','application/json'),el('button',{type:'button',id:'copy',onclick:()=>{const t=toMarkdown(summaryNow());if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>say('Summary copied'),()=>say('Copy was blocked. Use Download.'));else say('Copy is not available. Use Download.')}},'Copy Markdown')));
+ ex.append(el('pre',{id:'prev',class:'rec',style:'white-space:pre-wrap'}));o.append(ex);stats_();$('ttl').focus();say(VIEW.rows.length+' items shown')}
+function stats_(){const s=summaryNow();$('stats').textContent='Activity observed: '+s.activity_observed.items_with_any_record+' of '+s.items+' items have at least one record. Work completed by your decisions: '+s.work_completed_by_your_decision.completed+' of '+s.items+'. Not decided: '+s.work_completed_by_your_decision.undecided+'. Corrections to the record check: '+s.corrections+'.';VIEW.rows.forEach((r,i)=>{const c=s.rows[i];$('ch'+i).textContent=c.changed_from_record_check?'You changed the record check ('+SUGGESTIONS[c.record_check]+'). The original check is kept in the export.':''});$('prev').textContent=toMarkdown(s)}
+function download(text,name,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say(name+' ready')}
+window.__rc={get view(){return VIEW},get dec(){return DEC},summary:summaryNow,run};
+if(location.hash.startsWith('#example=')){const n=+location.hash.slice(9);if(EXAMPLES[n]){$('ex').value=String(n);$('ex').onchange()}}
+</script></div></body></html>

@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+title: Example field study
+message: Please cite this software.
+authors:
+  - name: Example Lab
+version: 0.1.0

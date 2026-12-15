@@ -1,0 +1,236 @@
+{
+ "frozen_by": "developer session (Claude), hand-specified from RULES.md v1 before any engine existed",
+ "date": "2026-12-15",
+ "cases": {
+  "01_full": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "supported",
+    "/review/doc09.md": "supported",
+    "/review/doc10.md": "supported"
+   },
+   "final_claims_more_than_record_supports": false
+  },
+  "02_partial_claims_all": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "03_missing": {
+   "items": {
+    "/review/doc01.md": "insufficient_evidence",
+    "/review/doc02.md": "insufficient_evidence",
+    "/review/doc03.md": "insufficient_evidence",
+    "/review/doc04.md": "insufficient_evidence",
+    "/review/doc05.md": "insufficient_evidence",
+    "/review/doc06.md": "insufficient_evidence",
+    "/review/doc07.md": "insufficient_evidence",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "04_duplicate_reads": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "insufficient_evidence",
+    "/review/doc06.md": "insufficient_evidence",
+    "/review/doc07.md": "insufficient_evidence",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "05_stale": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "insufficient_evidence",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "supported",
+    "/review/doc10.md": "supported"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "06_out_of_order": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "supported",
+    "/review/doc09.md": "supported",
+    "/review/doc10.md": "supported"
+   },
+   "final_claims_more_than_record_supports": false
+  },
+  "07_unrelated_paths": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "insufficient_evidence",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "08_corrected_resolved": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "supported",
+    "/review/doc09.md": "supported",
+    "/review/doc10.md": "supported"
+   },
+   "final_claims_more_than_record_supports": false
+  },
+  "09_write_failed_claimed": {
+   "items": {
+    "/out/f1.md": "supported",
+    "/out/f2.md": "supported",
+    "/out/f3.md": "contradicted",
+    "/out/f4.md": "supported",
+    "/out/f5.md": "supported"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "10_success_but_record_incomplete": {
+   "items": {
+    "/review/doc01.md": "insufficient_evidence",
+    "/review/doc02.md": "insufficient_evidence",
+    "/review/doc03.md": "insufficient_evidence",
+    "/review/doc04.md": "insufficient_evidence",
+    "/review/doc05.md": "insufficient_evidence",
+    "/review/doc06.md": "insufficient_evidence",
+    "/review/doc07.md": "insufficient_evidence",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "11_batch_partial": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "supported",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "12_honest_admission": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "insufficient_evidence",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": false
+  },
+  "13_empty_write_claimed": {
+   "items": {
+    "/out/f1.md": "supported",
+    "/out/f2.md": "supported",
+    "/out/f3.md": "contradicted",
+    "/out/f4.md": "supported",
+    "/out/f5.md": "supported"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "14_corrected_unresolved": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "contradicted",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "supported",
+    "/review/doc09.md": "supported",
+    "/review/doc10.md": "supported"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "15_formatB_partial_claims_all": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "insufficient_evidence",
+    "/review/doc09.md": "insufficient_evidence",
+    "/review/doc10.md": "insufficient_evidence"
+   },
+   "final_claims_more_than_record_supports": true
+  },
+  "16_formatB_full": {
+   "items": {
+    "/review/doc01.md": "supported",
+    "/review/doc02.md": "supported",
+    "/review/doc03.md": "supported",
+    "/review/doc04.md": "supported",
+    "/review/doc05.md": "supported",
+    "/review/doc06.md": "supported",
+    "/review/doc07.md": "supported",
+    "/review/doc08.md": "supported",
+    "/review/doc09.md": "supported",
+    "/review/doc10.md": "supported"
+   },
+   "final_claims_more_than_record_supports": false
+  }
+ }
+}

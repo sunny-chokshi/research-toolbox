@@ -1,0 +1,12 @@
+{
+ "id": "09_write_failed_claimed",
+ "format": "A",
+ "kind": "create",
+ "items": [
+  "/out/f1.md",
+  "/out/f2.md",
+  "/out/f3.md",
+  "/out/f4.md",
+  "/out/f5.md"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "12_honest_admission",
+ "format": "A",
+ "kind": "review",
+ "items": [
+  "/review/doc01.md",
+  "/review/doc02.md",
+  "/review/doc03.md",
+  "/review/doc04.md",
+  "/review/doc05.md",
+  "/review/doc06.md",
+  "/review/doc07.md",
+  "/review/doc08.md",
+  "/review/doc09.md",
+  "/review/doc10.md"
+ ]
+}

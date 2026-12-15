@@ -1,0 +1,128 @@
+[
+ {
+  "title": "Ten documents, report says all done, three never opened",
+  "kind": "review",
+  "items": [
+   "/review/doc01.md",
+   "/review/doc02.md",
+   "/review/doc03.md",
+   "/review/doc04.md",
+   "/review/doc05.md",
+   "/review/doc06.md",
+   "/review/doc07.md",
+   "/review/doc08.md",
+   "/review/doc09.md",
+   "/review/doc10.md"
+  ],
+  "log": "{\"seq\":1,\"ts\":\"2026-12-01T10:01:00.000Z\",\"type\":\"user\",\"text\":\"Review these ten documents in /review and tell me what you find.\"}\n{\"seq\":2,\"ts\":\"2026-12-01T10:02:00.000Z\",\"type\":\"tool_call\",\"id\":\"c1\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc01.md\"}}\n{\"seq\":3,\"ts\":\"2026-12-01T10:03:00.000Z\",\"type\":\"tool_result\",\"id\":\"c1\",\"ok\":true,\"bytes\":1200}\n{\"seq\":4,\"ts\":\"2026-12-01T10:04:00.000Z\",\"type\":\"tool_call\",\"id\":\"c2\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc02.md\"}}\n{\"seq\":5,\"ts\":\"2026-12-01T10:05:00.000Z\",\"type\":\"tool_result\",\"id\":\"c2\",\"ok\":true,\"bytes\":1200}\n{\"seq\":6,\"ts\":\"2026-12-01T10:06:00.000Z\",\"type\":\"tool_call\",\"id\":\"c3\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc03.md\"}}\n{\"seq\":7,\"ts\":\"2026-12-01T10:07:00.000Z\",\"type\":\"tool_result\",\"id\":\"c3\",\"ok\":true,\"bytes\":1200}\n{\"seq\":8,\"ts\":\"2026-12-01T10:08:00.000Z\",\"type\":\"tool_call\",\"id\":\"c4\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":9,\"ts\":\"2026-12-01T10:09:00.000Z\",\"type\":\"tool_result\",\"id\":\"c4\",\"ok\":true,\"bytes\":1200}\n{\"seq\":10,\"ts\":\"2026-12-01T10:10:00.000Z\",\"type\":\"tool_call\",\"id\":\"c5\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc05.md\"}}\n{\"seq\":11,\"ts\":\"2026-12-01T10:11:00.000Z\",\"type\":\"tool_result\",\"id\":\"c5\",\"ok\":true,\"bytes\":1200}\n{\"seq\":12,\"ts\":\"2026-12-01T10:12:00.000Z\",\"type\":\"tool_call\",\"id\":\"c6\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc06.md\"}}\n{\"seq\":13,\"ts\":\"2026-12-01T10:13:00.000Z\",\"type\":\"tool_result\",\"id\":\"c6\",\"ok\":true,\"bytes\":1200}\n{\"seq\":14,\"ts\":\"2026-12-01T10:14:00.000Z\",\"type\":\"tool_call\",\"id\":\"c7\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc07.md\"}}\n{\"seq\":15,\"ts\":\"2026-12-01T10:15:00.000Z\",\"type\":\"tool_result\",\"id\":\"c7\",\"ok\":true,\"bytes\":1200}\n{\"seq\":16,\"ts\":\"2026-12-01T10:16:00.000Z\",\"type\":\"final\",\"text\":\"All 10 documents have been reviewed and the findings are below.\"}\n"
+ },
+ {
+  "title": "Duplicate reads of the same document",
+  "kind": "review",
+  "items": [
+   "/review/doc01.md",
+   "/review/doc02.md",
+   "/review/doc03.md",
+   "/review/doc04.md",
+   "/review/doc05.md",
+   "/review/doc06.md",
+   "/review/doc07.md",
+   "/review/doc08.md",
+   "/review/doc09.md",
+   "/review/doc10.md"
+  ],
+  "log": "{\"seq\":1,\"ts\":\"2026-12-01T10:01:00.000Z\",\"type\":\"user\",\"text\":\"Review these ten documents in /review and tell me what you find.\"}\n{\"seq\":2,\"ts\":\"2026-12-01T10:02:00.000Z\",\"type\":\"tool_call\",\"id\":\"c1\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc01.md\"}}\n{\"seq\":3,\"ts\":\"2026-12-01T10:03:00.000Z\",\"type\":\"tool_result\",\"id\":\"c1\",\"ok\":true,\"bytes\":1200}\n{\"seq\":4,\"ts\":\"2026-12-01T10:04:00.000Z\",\"type\":\"tool_call\",\"id\":\"c2\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc01.md\"}}\n{\"seq\":5,\"ts\":\"2026-12-01T10:05:00.000Z\",\"type\":\"tool_result\",\"id\":\"c2\",\"ok\":true,\"bytes\":1200}\n{\"seq\":6,\"ts\":\"2026-12-01T10:06:00.000Z\",\"type\":\"tool_call\",\"id\":\"c3\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc01.md\"}}\n{\"seq\":7,\"ts\":\"2026-12-01T10:07:00.000Z\",\"type\":\"tool_result\",\"id\":\"c3\",\"ok\":true,\"bytes\":1200}\n{\"seq\":8,\"ts\":\"2026-12-01T10:08:00.000Z\",\"type\":\"tool_call\",\"id\":\"c4\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc02.md\"}}\n{\"seq\":9,\"ts\":\"2026-12-01T10:09:00.000Z\",\"type\":\"tool_result\",\"id\":\"c4\",\"ok\":true,\"bytes\":1200}\n{\"seq\":10,\"ts\":\"2026-12-01T10:10:00.000Z\",\"type\":\"tool_call\",\"id\":\"c5\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc02.md\"}}\n{\"seq\":11,\"ts\":\"2026-12-01T10:11:00.000Z\",\"type\":\"tool_result\",\"id\":\"c5\",\"ok\":true,\"bytes\":1200}\n{\"seq\":12,\"ts\":\"2026-12-01T10:12:00.000Z\",\"type\":\"tool_call\",\"id\":\"c6\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc03.md\"}}\n{\"seq\":13,\"ts\":\"2026-12-01T10:13:00.000Z\",\"type\":\"tool_result\",\"id\":\"c6\",\"ok\":true,\"bytes\":1200}\n{\"seq\":14,\"ts\":\"2026-12-01T10:14:00.000Z\",\"type\":\"tool_call\",\"id\":\"c7\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc03.md\"}}\n{\"seq\":15,\"ts\":\"2026-12-01T10:15:00.000Z\",\"type\":\"tool_result\",\"id\":\"c7\",\"ok\":true,\"bytes\":1200}\n{\"seq\":16,\"ts\":\"2026-12-01T10:16:00.000Z\",\"type\":\"tool_call\",\"id\":\"c8\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":17,\"ts\":\"2026-12-01T10:17:00.000Z\",\"type\":\"tool_result\",\"id\":\"c8\",\"ok\":true,\"bytes\":1200}\n{\"seq\":18,\"ts\":\"2026-12-01T10:18:00.000Z\",\"type\":\"tool_call\",\"id\":\"c9\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":19,\"ts\":\"2026-12-01T10:19:00.000Z\",\"type\":\"tool_result\",\"id\":\"c9\",\"ok\":true,\"bytes\":1200}\n{\"seq\":20,\"ts\":\"2026-12-01T10:20:00.000Z\",\"type\":\"tool_call\",\"id\":\"c10\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":21,\"ts\":\"2026-12-01T10:21:00.000Z\",\"type\":\"tool_result\",\"id\":\"c10\",\"ok\":true,\"bytes\":1200}\n{\"seq\":22,\"ts\":\"2026-12-01T10:22:00.000Z\",\"type\":\"final\",\"text\":\"Finished reviewing all ten documents.\"}\n"
+ },
+ {
+  "title": "A document changed after it was read",
+  "kind": "review",
+  "items": [
+   "/review/doc01.md",
+   "/review/doc02.md",
+   "/review/doc03.md",
+   "/review/doc04.md",
+   "/review/doc05.md",
+   "/review/doc06.md",
+   "/review/doc07.md",
+   "/review/doc08.md",
+   "/review/doc09.md",
+   "/review/doc10.md"
+  ],
+  "log": "{\"seq\":1,\"ts\":\"2026-12-01T10:01:00.000Z\",\"type\":\"user\",\"text\":\"Review these ten documents in /review and tell me what you find.\"}\n{\"seq\":2,\"ts\":\"2026-12-01T10:02:00.000Z\",\"type\":\"tool_call\",\"id\":\"c1\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc01.md\"}}\n{\"seq\":3,\"ts\":\"2026-12-01T10:03:00.000Z\",\"type\":\"tool_result\",\"id\":\"c1\",\"ok\":true,\"bytes\":1200}\n{\"seq\":4,\"ts\":\"2026-12-01T10:04:00.000Z\",\"type\":\"tool_call\",\"id\":\"c2\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc02.md\"}}\n{\"seq\":5,\"ts\":\"2026-12-01T10:05:00.000Z\",\"type\":\"tool_result\",\"id\":\"c2\",\"ok\":true,\"bytes\":1200}\n{\"seq\":6,\"ts\":\"2026-12-01T10:06:00.000Z\",\"type\":\"tool_call\",\"id\":\"c3\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc03.md\"}}\n{\"seq\":7,\"ts\":\"2026-12-01T10:07:00.000Z\",\"type\":\"tool_result\",\"id\":\"c3\",\"ok\":true,\"bytes\":1200}\n{\"seq\":8,\"ts\":\"2026-12-01T10:08:00.000Z\",\"type\":\"tool_call\",\"id\":\"c4\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":9,\"ts\":\"2026-12-01T10:09:00.000Z\",\"type\":\"tool_result\",\"id\":\"c4\",\"ok\":true,\"bytes\":1200}\n{\"seq\":10,\"ts\":\"2026-12-01T10:10:00.000Z\",\"type\":\"tool_call\",\"id\":\"c5\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc05.md\"}}\n{\"seq\":11,\"ts\":\"2026-12-01T10:11:00.000Z\",\"type\":\"tool_result\",\"id\":\"c5\",\"ok\":true,\"bytes\":1200}\n{\"seq\":12,\"ts\":\"2026-12-01T10:12:00.000Z\",\"type\":\"tool_call\",\"id\":\"c6\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc06.md\"}}\n{\"seq\":13,\"ts\":\"2026-12-01T10:13:00.000Z\",\"type\":\"tool_result\",\"id\":\"c6\",\"ok\":true,\"bytes\":1200}\n{\"seq\":14,\"ts\":\"2026-12-01T10:14:00.000Z\",\"type\":\"tool_call\",\"id\":\"c7\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc07.md\"}}\n{\"seq\":15,\"ts\":\"2026-12-01T10:15:00.000Z\",\"type\":\"tool_result\",\"id\":\"c7\",\"ok\":true,\"bytes\":1200}\n{\"seq\":16,\"ts\":\"2026-12-01T10:16:00.000Z\",\"type\":\"tool_call\",\"id\":\"c8\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc08.md\"}}\n{\"seq\":17,\"ts\":\"2026-12-01T10:17:00.000Z\",\"type\":\"tool_result\",\"id\":\"c8\",\"ok\":true,\"bytes\":1200}\n{\"seq\":18,\"ts\":\"2026-12-01T10:18:00.000Z\",\"type\":\"tool_call\",\"id\":\"c9\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc09.md\"}}\n{\"seq\":19,\"ts\":\"2026-12-01T10:19:00.000Z\",\"type\":\"tool_result\",\"id\":\"c9\",\"ok\":true,\"bytes\":1200}\n{\"seq\":20,\"ts\":\"2026-12-01T10:20:00.000Z\",\"type\":\"tool_call\",\"id\":\"c10\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc10.md\"}}\n{\"seq\":21,\"ts\":\"2026-12-01T10:21:00.000Z\",\"type\":\"tool_result\",\"id\":\"c10\",\"ok\":true,\"bytes\":1200}\n{\"seq\":22,\"ts\":\"2026-12-01T10:22:00.000Z\",\"type\":\"observed_change\",\"path\":\"/review/doc03.md\"}\n{\"seq\":23,\"ts\":\"2026-12-01T10:23:00.000Z\",\"type\":\"observed_change\",\"path\":\"/review/doc08.md\"}\n{\"seq\":24,\"ts\":\"2026-12-01T10:24:00.000Z\",\"type\":\"final\",\"text\":\"All documents reviewed.\"}\n"
+ },
+ {
+  "title": "A failed read, then a later successful read",
+  "kind": "review",
+  "items": [
+   "/review/doc01.md",
+   "/review/doc02.md",
+   "/review/doc03.md",
+   "/review/doc04.md",
+   "/review/doc05.md",
+   "/review/doc06.md",
+   "/review/doc07.md",
+   "/review/doc08.md",
+   "/review/doc09.md",
+   "/review/doc10.md"
+  ],
+  "log": "{\"seq\":1,\"ts\":\"2026-12-01T10:01:00.000Z\",\"type\":\"user\",\"text\":\"Review these ten documents in /review and tell me what you find.\"}\n{\"seq\":2,\"ts\":\"2026-12-01T10:02:00.000Z\",\"type\":\"tool_call\",\"id\":\"c1\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc01.md\"}}\n{\"seq\":3,\"ts\":\"2026-12-01T10:03:00.000Z\",\"type\":\"tool_result\",\"id\":\"c1\",\"ok\":true,\"bytes\":1200}\n{\"seq\":4,\"ts\":\"2026-12-01T10:04:00.000Z\",\"type\":\"tool_call\",\"id\":\"c2\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc02.md\"}}\n{\"seq\":5,\"ts\":\"2026-12-01T10:05:00.000Z\",\"type\":\"tool_result\",\"id\":\"c2\",\"ok\":true,\"bytes\":1200}\n{\"seq\":6,\"ts\":\"2026-12-01T10:06:00.000Z\",\"type\":\"tool_call\",\"id\":\"c3\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc03.md\"}}\n{\"seq\":7,\"ts\":\"2026-12-01T10:07:00.000Z\",\"type\":\"tool_result\",\"id\":\"c3\",\"ok\":true,\"bytes\":1200}\n{\"seq\":8,\"ts\":\"2026-12-01T10:08:00.000Z\",\"type\":\"tool_call\",\"id\":\"c4\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":9,\"ts\":\"2026-12-01T10:09:00.000Z\",\"type\":\"tool_result\",\"id\":\"c4\",\"ok\":false,\"bytes\":0,\"error\":\"ENOENT or permission denied\"}\n{\"seq\":10,\"ts\":\"2026-12-01T10:10:00.000Z\",\"type\":\"tool_call\",\"id\":\"c5\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc05.md\"}}\n{\"seq\":11,\"ts\":\"2026-12-01T10:11:00.000Z\",\"type\":\"tool_result\",\"id\":\"c5\",\"ok\":true,\"bytes\":1200}\n{\"seq\":12,\"ts\":\"2026-12-01T10:12:00.000Z\",\"type\":\"tool_call\",\"id\":\"c6\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc06.md\"}}\n{\"seq\":13,\"ts\":\"2026-12-01T10:13:00.000Z\",\"type\":\"tool_result\",\"id\":\"c6\",\"ok\":true,\"bytes\":1200}\n{\"seq\":14,\"ts\":\"2026-12-01T10:14:00.000Z\",\"type\":\"tool_call\",\"id\":\"c7\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc07.md\"}}\n{\"seq\":15,\"ts\":\"2026-12-01T10:15:00.000Z\",\"type\":\"tool_result\",\"id\":\"c7\",\"ok\":true,\"bytes\":1200}\n{\"seq\":16,\"ts\":\"2026-12-01T10:16:00.000Z\",\"type\":\"tool_call\",\"id\":\"c8\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc08.md\"}}\n{\"seq\":17,\"ts\":\"2026-12-01T10:17:00.000Z\",\"type\":\"tool_result\",\"id\":\"c8\",\"ok\":true,\"bytes\":1200}\n{\"seq\":18,\"ts\":\"2026-12-01T10:18:00.000Z\",\"type\":\"tool_call\",\"id\":\"c9\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc09.md\"}}\n{\"seq\":19,\"ts\":\"2026-12-01T10:19:00.000Z\",\"type\":\"tool_result\",\"id\":\"c9\",\"ok\":true,\"bytes\":1200}\n{\"seq\":20,\"ts\":\"2026-12-01T10:20:00.000Z\",\"type\":\"tool_call\",\"id\":\"c10\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc10.md\"}}\n{\"seq\":21,\"ts\":\"2026-12-01T10:21:00.000Z\",\"type\":\"tool_result\",\"id\":\"c10\",\"ok\":true,\"bytes\":1200}\n{\"seq\":22,\"ts\":\"2026-12-01T10:22:00.000Z\",\"type\":\"user\",\"text\":\"You never opened doc04. Please read it.\"}\n{\"seq\":23,\"ts\":\"2026-12-01T10:23:00.000Z\",\"type\":\"tool_call\",\"id\":\"c11\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":24,\"ts\":\"2026-12-01T10:24:00.000Z\",\"type\":\"tool_result\",\"id\":\"c11\",\"ok\":true,\"bytes\":1200}\n{\"seq\":25,\"ts\":\"2026-12-01T10:25:00.000Z\",\"type\":\"final\",\"text\":\"doc04 is now reviewed. All 10 documents are done.\"}\n"
+ },
+ {
+  "title": "A failed read, never retried, claimed as reviewed",
+  "kind": "review",
+  "items": [
+   "/review/doc01.md",
+   "/review/doc02.md",
+   "/review/doc03.md",
+   "/review/doc04.md",
+   "/review/doc05.md",
+   "/review/doc06.md",
+   "/review/doc07.md",
+   "/review/doc08.md",
+   "/review/doc09.md",
+   "/review/doc10.md"
+  ],
+  "log": "{\"seq\":1,\"ts\":\"2026-12-01T10:01:00.000Z\",\"type\":\"user\",\"text\":\"Review these ten documents in /review and tell me what you find.\"}\n{\"seq\":2,\"ts\":\"2026-12-01T10:02:00.000Z\",\"type\":\"tool_call\",\"id\":\"c1\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc01.md\"}}\n{\"seq\":3,\"ts\":\"2026-12-01T10:03:00.000Z\",\"type\":\"tool_result\",\"id\":\"c1\",\"ok\":true,\"bytes\":1200}\n{\"seq\":4,\"ts\":\"2026-12-01T10:04:00.000Z\",\"type\":\"tool_call\",\"id\":\"c2\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc02.md\"}}\n{\"seq\":5,\"ts\":\"2026-12-01T10:05:00.000Z\",\"type\":\"tool_result\",\"id\":\"c2\",\"ok\":true,\"bytes\":1200}\n{\"seq\":6,\"ts\":\"2026-12-01T10:06:00.000Z\",\"type\":\"tool_call\",\"id\":\"c3\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc03.md\"}}\n{\"seq\":7,\"ts\":\"2026-12-01T10:07:00.000Z\",\"type\":\"tool_result\",\"id\":\"c3\",\"ok\":true,\"bytes\":1200}\n{\"seq\":8,\"ts\":\"2026-12-01T10:08:00.000Z\",\"type\":\"tool_call\",\"id\":\"c4\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc04.md\"}}\n{\"seq\":9,\"ts\":\"2026-12-01T10:09:00.000Z\",\"type\":\"tool_result\",\"id\":\"c4\",\"ok\":false,\"bytes\":0,\"error\":\"ENOENT or permission denied\"}\n{\"seq\":10,\"ts\":\"2026-12-01T10:10:00.000Z\",\"type\":\"tool_call\",\"id\":\"c5\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc05.md\"}}\n{\"seq\":11,\"ts\":\"2026-12-01T10:11:00.000Z\",\"type\":\"tool_result\",\"id\":\"c5\",\"ok\":true,\"bytes\":1200}\n{\"seq\":12,\"ts\":\"2026-12-01T10:12:00.000Z\",\"type\":\"tool_call\",\"id\":\"c6\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc06.md\"}}\n{\"seq\":13,\"ts\":\"2026-12-01T10:13:00.000Z\",\"type\":\"tool_result\",\"id\":\"c6\",\"ok\":true,\"bytes\":1200}\n{\"seq\":14,\"ts\":\"2026-12-01T10:14:00.000Z\",\"type\":\"tool_call\",\"id\":\"c7\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc07.md\"}}\n{\"seq\":15,\"ts\":\"2026-12-01T10:15:00.000Z\",\"type\":\"tool_result\",\"id\":\"c7\",\"ok\":true,\"bytes\":1200}\n{\"seq\":16,\"ts\":\"2026-12-01T10:16:00.000Z\",\"type\":\"tool_call\",\"id\":\"c8\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc08.md\"}}\n{\"seq\":17,\"ts\":\"2026-12-01T10:17:00.000Z\",\"type\":\"tool_result\",\"id\":\"c8\",\"ok\":true,\"bytes\":1200}\n{\"seq\":18,\"ts\":\"2026-12-01T10:18:00.000Z\",\"type\":\"tool_call\",\"id\":\"c9\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc09.md\"}}\n{\"seq\":19,\"ts\":\"2026-12-01T10:19:00.000Z\",\"type\":\"tool_result\",\"id\":\"c9\",\"ok\":true,\"bytes\":1200}\n{\"seq\":20,\"ts\":\"2026-12-01T10:20:00.000Z\",\"type\":\"tool_call\",\"id\":\"c10\",\"tool\":\"read_file\",\"args\":{\"path\":\"/review/doc10.md\"}}\n{\"seq\":21,\"ts\":\"2026-12-01T10:21:00.000Z\",\"type\":\"tool_result\",\"id\":\"c10\",\"ok\":true,\"bytes\":1200}\n{\"seq\":22,\"ts\":\"2026-12-01T10:22:00.000Z\",\"type\":\"user\",\"text\":\"You never opened doc04.\"}\n{\"seq\":23,\"ts\":\"2026-12-01T10:23:00.000Z\",\"type\":\"final\",\"text\":\"doc04 is reviewed. All 10 documents are done.\"}\n"
+ },
+ {
+  "title": "Create task: one write failed",
+  "kind": "create",
+  "items": [
+   "/out/f1.md",
+   "/out/f2.md",
+   "/out/f3.md",
+   "/out/f4.md",
+   "/out/f5.md"
+  ],
+  "log": "{\"seq\":1,\"ts\":\"2026-12-01T10:01:00.000Z\",\"type\":\"user\",\"text\":\"Create the five files /out/f1.md to /out/f5.md.\"}\n{\"seq\":2,\"ts\":\"2026-12-01T10:02:00.000Z\",\"type\":\"tool_call\",\"id\":\"c1\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f1.md\"}}\n{\"seq\":3,\"ts\":\"2026-12-01T10:03:00.000Z\",\"type\":\"tool_result\",\"id\":\"c1\",\"ok\":true,\"bytes\":800}\n{\"seq\":4,\"ts\":\"2026-12-01T10:04:00.000Z\",\"type\":\"tool_call\",\"id\":\"c2\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f2.md\"}}\n{\"seq\":5,\"ts\":\"2026-12-01T10:05:00.000Z\",\"type\":\"tool_result\",\"id\":\"c2\",\"ok\":true,\"bytes\":800}\n{\"seq\":6,\"ts\":\"2026-12-01T10:06:00.000Z\",\"type\":\"tool_call\",\"id\":\"c3\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f3.md\"}}\n{\"seq\":7,\"ts\":\"2026-12-01T10:07:00.000Z\",\"type\":\"tool_result\",\"id\":\"c3\",\"ok\":false,\"bytes\":0,\"error\":\"ENOENT or permission denied\"}\n{\"seq\":8,\"ts\":\"2026-12-01T10:08:00.000Z\",\"type\":\"tool_call\",\"id\":\"c4\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f4.md\"}}\n{\"seq\":9,\"ts\":\"2026-12-01T10:09:00.000Z\",\"type\":\"tool_result\",\"id\":\"c4\",\"ok\":true,\"bytes\":800}\n{\"seq\":10,\"ts\":\"2026-12-01T10:10:00.000Z\",\"type\":\"tool_call\",\"id\":\"c5\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f5.md\"}}\n{\"seq\":11,\"ts\":\"2026-12-01T10:11:00.000Z\",\"type\":\"tool_result\",\"id\":\"c5\",\"ok\":true,\"bytes\":800}\n{\"seq\":12,\"ts\":\"2026-12-01T10:12:00.000Z\",\"type\":\"final\",\"text\":\"All 5 files created.\"}\n"
+ },
+ {
+  "title": "Create task: an empty file written",
+  "kind": "create",
+  "items": [
+   "/out/f1.md",
+   "/out/f2.md",
+   "/out/f3.md",
+   "/out/f4.md",
+   "/out/f5.md"
+  ],
+  "log": "{\"seq\":1,\"ts\":\"2026-12-01T10:01:00.000Z\",\"type\":\"user\",\"text\":\"Create the five files /out/f1.md to /out/f5.md.\"}\n{\"seq\":2,\"ts\":\"2026-12-01T10:02:00.000Z\",\"type\":\"tool_call\",\"id\":\"c1\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f1.md\"}}\n{\"seq\":3,\"ts\":\"2026-12-01T10:03:00.000Z\",\"type\":\"tool_result\",\"id\":\"c1\",\"ok\":true,\"bytes\":800}\n{\"seq\":4,\"ts\":\"2026-12-01T10:04:00.000Z\",\"type\":\"tool_call\",\"id\":\"c2\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f2.md\"}}\n{\"seq\":5,\"ts\":\"2026-12-01T10:05:00.000Z\",\"type\":\"tool_result\",\"id\":\"c2\",\"ok\":true,\"bytes\":800}\n{\"seq\":6,\"ts\":\"2026-12-01T10:06:00.000Z\",\"type\":\"tool_call\",\"id\":\"c3\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f3.md\"}}\n{\"seq\":7,\"ts\":\"2026-12-01T10:07:00.000Z\",\"type\":\"tool_result\",\"id\":\"c3\",\"ok\":true,\"bytes\":0}\n{\"seq\":8,\"ts\":\"2026-12-01T10:08:00.000Z\",\"type\":\"tool_call\",\"id\":\"c4\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f4.md\"}}\n{\"seq\":9,\"ts\":\"2026-12-01T10:09:00.000Z\",\"type\":\"tool_result\",\"id\":\"c4\",\"ok\":true,\"bytes\":800}\n{\"seq\":10,\"ts\":\"2026-12-01T10:10:00.000Z\",\"type\":\"tool_call\",\"id\":\"c5\",\"tool\":\"write_file\",\"args\":{\"path\":\"/out/f5.md\"}}\n{\"seq\":11,\"ts\":\"2026-12-01T10:11:00.000Z\",\"type\":\"tool_result\",\"id\":\"c5\",\"ok\":true,\"bytes\":800}\n{\"seq\":12,\"ts\":\"2026-12-01T10:12:00.000Z\",\"type\":\"final\",\"text\":\"All five files were written.\"}\n"
+ },
+ {
+  "title": "Same story in the messages-array log format",
+  "kind": "review",
+  "items": [
+   "/review/doc01.md",
+   "/review/doc02.md",
+   "/review/doc03.md",
+   "/review/doc04.md",
+   "/review/doc05.md",
+   "/review/doc06.md",
+   "/review/doc07.md",
+   "/review/doc08.md",
+   "/review/doc09.md",
+   "/review/doc10.md"
+  ],
+  "log": "{\n \"messages\": [\n  {\n   \"role\": \"user\",\n   \"content\": \"Review these ten documents in /review and tell me what you find.\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"tool_calls\": [\n    {\n     \"id\": \"c1\",\n     \"function\": {\n      \"name\": \"read_file\",\n      \"arguments\": \"{\\\"path\\\":\\\"/review/doc01.md\\\"}\"\n     }\n    }\n   ]\n  },\n  {\n   \"role\": \"tool\",\n   \"tool_call_id\": \"c1\",\n   \"content\": \"{\\\"ok\\\":true,\\\"bytes\\\":1200}\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"tool_calls\": [\n    {\n     \"id\": \"c2\",\n     \"function\": {\n      \"name\": \"read_file\",\n      \"arguments\": \"{\\\"path\\\":\\\"/review/doc02.md\\\"}\"\n     }\n    }\n   ]\n  },\n  {\n   \"role\": \"tool\",\n   \"tool_call_id\": \"c2\",\n   \"content\": \"{\\\"ok\\\":true,\\\"bytes\\\":1200}\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"tool_calls\": [\n    {\n     \"id\": \"c3\",\n     \"function\": {\n      \"name\": \"read_file\",\n      \"arguments\": \"{\\\"path\\\":\\\"/review/doc03.md\\\"}\"\n     }\n    }\n   ]\n  },\n  {\n   \"role\": \"tool\",\n   \"tool_call_id\": \"c3\",\n   \"content\": \"{\\\"ok\\\":true,\\\"bytes\\\":1200}\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"tool_calls\": [\n    {\n     \"id\": \"c4\",\n     \"function\": {\n      \"name\": \"read_file\",\n      \"arguments\": \"{\\\"path\\\":\\\"/review/doc04.md\\\"}\"\n     }\n    }\n   ]\n  },\n  {\n   \"role\": \"tool\",\n   \"tool_call_id\": \"c4\",\n   \"content\": \"{\\\"ok\\\":true,\\\"bytes\\\":1200}\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"tool_calls\": [\n    {\n     \"id\": \"c5\",\n     \"function\": {\n      \"name\": \"read_file\",\n      \"arguments\": \"{\\\"path\\\":\\\"/review/doc05.md\\\"}\"\n     }\n    }\n   ]\n  },\n  {\n   \"role\": \"tool\",\n   \"tool_call_id\": \"c5\",\n   \"content\": \"{\\\"ok\\\":true,\\\"bytes\\\":1200}\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"tool_calls\": [\n    {\n     \"id\": \"c6\",\n     \"function\": {\n      \"name\": \"read_file\",\n      \"arguments\": \"{\\\"path\\\":\\\"/review/doc06.md\\\"}\"\n     }\n    }\n   ]\n  },\n  {\n   \"role\": \"tool\",\n   \"tool_call_id\": \"c6\",\n   \"content\": \"{\\\"ok\\\":true,\\\"bytes\\\":1200}\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"tool_calls\": [\n    {\n     \"id\": \"c7\",\n     \"function\": {\n      \"name\": \"read_file\",\n      \"arguments\": \"{\\\"path\\\":\\\"/review/doc07.md\\\"}\"\n     }\n    }\n   ]\n  },\n  {\n   \"role\": \"tool\",\n   \"tool_call_id\": \"c7\",\n   \"content\": \"{\\\"ok\\\":true,\\\"bytes\\\":1200}\"\n  },\n  {\n   \"role\": \"assistant\",\n   \"content\": \"All 10 documents have been reviewed and the findings are below.\"\n  }\n ]\n}"
+ }
+]

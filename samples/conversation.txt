@@ -1,0 +1,6 @@
+User: Keep it short.
+Assistant: I will send three options.
+User: Keep it short.
+Assistant: Here are two options: train or bus.
+User: Decision: take the train. Please check the timetable.
+Assistant: I will check the timetable tomorrow.

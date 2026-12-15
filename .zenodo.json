@@ -1,0 +1,8 @@
+{
+  "title": "Research Toolbox",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "license": "MIT",
+  "creators": [{"name": "Chokshi, Sunny", "orcid": "0009-0003-4738-7759"}],
+  "description": "An offline suite of ten browser utilities with synthetic examples. Includes a companion checklist viewer. The conversation review tools support human inspection. No accuracy or adoption claim is made."
+}

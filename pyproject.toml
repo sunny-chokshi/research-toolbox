@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunny-research-toolbox"
+version = "0.1.0"
+description = "Offline file fingerprints, split overlap and score coverage"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [{name = "Sunny Chokshi"}]
+
+[project.scripts]
+research-toolbox = "research_toolbox:main"
+
+[tool.setuptools]
+py-modules = ["research_toolbox"]

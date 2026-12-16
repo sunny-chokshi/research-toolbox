@@ -122,7 +122,8 @@ function grocery(s){
   const [q,p,r,t]=cols.map(Number);return {item,unit,size:q,old:p,now:t*q/r,change:(t*q/r-p)/p}
  })
 }
-function cite(s,other=''){
+function cite(s,other='',tagConvention=false){
+ let comparison='';
  const json=s.trim().startsWith('{'),o=Object.create(null),warnings=[];
  if(json)Object.assign(o,JSON.parse(s));
  else for(const line of s.split(/\r?\n/)){
@@ -142,11 +143,19 @@ function cite(s,other=''){
   check(!json,'For a comparison, paste CITATION.cff first and Zenodo JSON second.');
   const z=JSON.parse(other);
   check(z&&typeof z==='object'&&!Array.isArray(z),'Expected one Zenodo object.');
-  if(typeof z.version!=='string'||!z.version.trim()||!o.version)warnings.push('Cannot compare versions. Both records need a version string.');
-  else if(o.version!==z.version.trim())warnings.push('Version mismatch. CITATION.cff lists '+o.version+' and Zenodo lists '+z.version+'. Check the release tag before choosing either.');
+  const c=o.version,zv=z.version;
+  const raw='CITATION.cff '+(JSON.stringify(c)??'(missing)')+' · Zenodo '+(JSON.stringify(zv)??'(missing)');
+  if(!c?.trim()||typeof zv!=='string'||!zv.trim()){
+   warnings.push('Comparison unavailable. Both records need a version string.');
+   comparison=raw;
+  }else if(c===zv)comparison='Exact match. '+raw;
+  else if((c==='v'+zv||zv==='v'+c)&&/^v[0-9]/.test(c.startsWith('v')?c:zv)){
+   if(tagConvention===true)comparison='Match under the documented v convention. '+raw;
+   else{comparison=raw;warnings.push('Possible alias. Confirm the repository uses a leading v for tags.');}
+  }else{comparison=raw;warnings.push('Version mismatch. Check the release tag before choosing either.');}
  }
  if(!o.version)warnings.push('Add a release version');
- return {format:json?'Zenodo JSON':'CITATION.cff',warnings}
+ return {format:json?'Zenodo JSON':'CITATION.cff',warnings,comparison}
 }
 async function hashFiles(files,prior){
  check(files.length>0&&files.length<=100,'Select 1–100 files.');

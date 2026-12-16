@@ -46,6 +46,7 @@ function screenTool(t){
  const [id,title,k,desc,help,fields]=t;
  main.innerHTML='<a class="back" href="'+hub+'">← All tools</a><span class="tag">'+groups[k]+'</span><h1 tabindex="-1">'+title+'</h1><p>'+desc+'</p><div class="split"><section><h2>Input</h2><small>'+help+'</small>'+
  fields.map(([name,v],i)=>'<label>'+name+'<textarea spellcheck="false" id="f'+i+'" rows="'+(id==='coverage'?2:fields.length>1?5:8)+'" placeholder="'+h(v.split('\n')[0])+'"></textarea></label>'+(id==='manifest'?'':'<label>Load text file <input type="file" id="up'+i+'"></label>')).join('')+
+ (id==='citation'?'<label><input type="checkbox" id="vTag"> This repository documents a lowercase v prefix for numeric release tags</label>':'')+
  (id==='split'?'<label>CSV key columns (optional)<input id="splitKeys" type="text" placeholder="video_id or site,subject"></label><small>Leave blank for line matching. With keys, include a header in each CSV. Column order may differ. Outer spaces are trimmed. A shared source can occur in multiple test rows.</small>':'')+
  (id==='manifest'?'<label>Files to fingerprint<input type="file" id="files" multiple></label>':'')+
  '<div class="row"><button id="run">'+(k===0?'Read conversation':'Run check')+'</button><button class="light" id="sample">Try example</button><button class="light" id="clear">Clear</button></div><div role="status" id="status"></div></section><section><h2>Results</h2><small>Saved files may contain private text, names or records. Review before sharing.</small><div id="result"></div></section></div>';
@@ -63,6 +64,7 @@ function screenTool(t){
  const empty=()=>{epoch++;$('result').innerHTML='<p>Choose Try example to explore with fictional data.</p>';$('status').textContent=''};
  empty();
  fields.forEach((f,i)=>{const up=$('up'+i);$('f'+i).oninput=empty;if(up)up.onchange=async()=>{empty();const e=epoch,file=up.files[0];if(!file)return;try{check(file.size<=3000000,'Text file exceeds 3 MB.');const v=await file.text();if(e===epoch)$('f'+i).value=v}catch(err){if(e===epoch){$('f'+i).value='';$('status').textContent=err.message}}}});
+ if($('vTag'))$('vTag').onchange=empty;
  if($('splitKeys'))$('splitKeys').oninput=empty;
  if($('files'))$('files').onchange=empty;
  $('clear').onclick=()=>screenTool(t);
@@ -100,7 +102,7 @@ function render(id,x,y,out){
   $('download').onclick=()=>c.toBlob(blob=>save('conversation.png',blob));return
  }
  if(id==='coverage'){const {n,k,c,lo,hi,rate}=scores(x);body=stat(pct(lo)+' – '+pct(hi),'Possible accuracy across all '+n+' items')+line(c+' correct · '+k+' scored · '+(n-k)+' missing')+bar('Coverage',k/n)+(rate===null?line('Scored accuracy undefined'):bar('Scored accuracy',rate))+bar('All missing wrong',lo)+bar('All missing correct',hi)}
- if(id==='citation'){const {format,warnings}=cite(x,y);body=stat(warnings.length+' reminders',format+' · preliminary checklist only')+warnings.map(line).join('')+line('Review the complete metadata with the repository’s official validator before releasing.')}
+ if(id==='citation'){const {format,warnings,comparison}=cite(x,y,$("vTag").checked);body=stat(warnings.length+' reminders',format+' · preliminary checklist only')+(comparison?line(comparison):'')+warnings.map(line).join('')+line('Review the complete metadata with the repository’s official validator before releasing.')}
  if(id==='split'&&$('splitKeys').value.trim()){
   const keys=$('splitKeys').value.trim(),d=keyOverlap(x,y,keys);
   body=stat(d.shared.length+' shared keys',pct(d.shared.length/d.n)+' of '+d.n+' distinct test keys')+line(d.affected+' of '+d.total+' test rows share a key with training ('+pct(d.affected/d.total)+')')+line('Key order: '+keys)+line(d.shared.join('\n')||'No matching keys')+line('Overlap alone does not measure the effect on model accuracy.');
